@@ -11,8 +11,8 @@
         android:id="@+id/imageView"
         android:layout_width="120dp"
         android:layout_height="120dp"
-        android:contentDescription="@string/app_name"
         android:layout_marginTop="24dp"
+        android:contentDescription="@string/app_name"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -31,18 +31,68 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView" />
 
+    <!-- Selector de semestre (Nivel) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutNiveles"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:hint="Semestre"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtHeader">
+        <AutoCompleteTextView
+            android:id="@+id/listaNiveles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            app:simpleItems="@array/niveles" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Selector de materias -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutMaterias"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:hint="Materia"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutNiveles">
+        <AutoCompleteTextView
+            android:id="@+id/actvmaterias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- ListView de Alumnos (ocupa todo el espacio vertical restante) -->
+    <ListView
+        android:id="@+id/lvAlumnos"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutMaterias" />
+
     <!-- Skeleton Shimmer Container -->
     <com.facebook.shimmer.ShimmerFrameLayout
         android:id="@+id/shimmerFrameLayout"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtHeader">
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutMaterias">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -53,37 +103,8 @@
 
             <include layout="@layout/item_skeleton_alumno" />
 
-            <include layout="@layout/item_skeleton_alumno" />
-
-            <include layout="@layout/item_skeleton_alumno" />
-
         </LinearLayout>
 
     </com.facebook.shimmer.ShimmerFrameLayout>
-
-    <!-- ScrollView para la lista de alumnos real -->
-    <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:fillViewport="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtHeader">
-
-        <TextView
-            android:id="@+id/txtListaAlumnos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="start|top"
-            android:padding="8dp"
-            android:scrollbars="vertical"
-            android:textSize="16sp"
-            android:visibility="gone" />
-
-    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
