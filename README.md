@@ -29,7 +29,7 @@ Asimismo, conserva de manera funcional el módulo original de consulta de estudi
 ![Evidencia del Módulo de Revistas UTEQ](app/src/main/res/drawable/evidencia_revistas.png)
 
 ### 4. Módulo Anterior de Alumnos y Selectores en Cascada
-![Captura de pantalla de la interfaz de alumnos](app/src/main/res/drawable/evidencia_practica5.png)
+![Captura de pantalla de la interfaz de alumnos](app/src/main/res/drawable/evidencia_alumnos.png)
 
 ---
 ## Características Principales
