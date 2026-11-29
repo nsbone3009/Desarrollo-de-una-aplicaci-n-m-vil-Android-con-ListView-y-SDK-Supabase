@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margin_horizontal">18dp</dimen>
+    <dimen name="dropdown_corner_radius">16dp</dimen>
+    <dimen name="dropdown_min_height">56dp</dimen>
+    <dimen name="dropdown_vertical_spacing">14dp</dimen>
+    <dimen name="student_item_corner_radius">16dp</dimen>
+    <dimen name="student_item_padding">14dp</dimen>
+    <dimen name="student_photo_size">56dp</dimen>
+    <dimen name="header_title_size">22sp</dimen>
+    <dimen name="dropdown_text_size">16sp</dimen>
+    <dimen name="student_name_size">15sp</dimen>
+    <dimen name="student_info_size">13sp</dimen>
+</resources>

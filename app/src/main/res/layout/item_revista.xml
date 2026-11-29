@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="4dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:id="@+id/cardRevista"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_noticia_card"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <!-- Lado Izquierdo: Imagen de Portada de la Revista -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPortadaRevista"
+            android:layout_width="100dp"
+            android:layout_height="130dp"
+            android:layout_marginEnd="14dp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/CircularImageView"
+            tools:src="@drawable/bg_image_placeholder" />
+
+        <!-- Lado Derecho: Información de la Revista -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Título de la Revista -->
+            <TextView
+                android:id="@+id/txtTituloRevista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/texto_principal_uteq"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Revista Mensual UTEQ" />
+
+            <!-- Mes de Publicación -->
+            <TextView
+                android:id="@+id/txtMesRevista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/texto_secundario_uteq"
+                android:textSize="14sp"
+                tools:text="Junio 2025" />
+
+            <!-- Año de Publicación -->
+            <TextView
+                android:id="@+id/txtAnioRevista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/texto_secundario_uteq"
+                android:textSize="13sp"
+                tools:text="Año 2025" />
+
+            <!-- Enlace Original PDF -->
+            <LinearLayout
+                android:id="@+id/containerEnlaceRevista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="PDF"
+                    android:src="@drawable/ic_uteq_pdf"
+                    app:tint="@color/verde_institucional" />
+
+                <TextView
+                    android:id="@+id/txtEnlaceRevista"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/verde_institucional"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="Ver revista PDF" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="4dp"
+                    android:contentDescription="Abrir PDF"
+                    android:src="@drawable/ic_uteq_enlace_externo"
+                    app:tint="@color/verde_institucional" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

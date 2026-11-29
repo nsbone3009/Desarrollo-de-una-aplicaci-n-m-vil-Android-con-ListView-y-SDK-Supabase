@@ -1,5 +1,12 @@
 <resources>
     <string name="app_name">Practica1711</string>
+    <string name="header_title">Lista de Alumnos</string>
+
+    <string name="cd_icon_users">Icono Usuarios</string>
+    <string name="cd_icon_mail">Correo</string>
+    <string name="cd_icon_phone">Teléfono</string>
+    <string name="cd_icon_semestre">Semestre</string>
+    <string name="cd_icon_materia">Materia</string>
 
     <string-array name="lista_meses">
         <item>Enero</item>

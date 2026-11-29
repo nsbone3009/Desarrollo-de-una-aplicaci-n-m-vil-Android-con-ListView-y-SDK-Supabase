@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="4dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:id="@+id/cardNoticia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_noticia_card"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- 1. Categoría de la Noticia -->
+        <TextView
+            android:id="@+id/txtCategoriaNoticia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_categoria_badge"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/verde_institucional"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="Institucional" />
+
+        <!-- 2. Titular de la Noticia -->
+        <TextView
+            android:id="@+id/txtTituloNoticia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textColor="@color/texto_principal_uteq"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Potencia tu futuro profesional en la UTEQ" />
+
+        <!-- 3. Imagen de Portada -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPortadaNoticia"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="10dp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/CircularImageView"
+            tools:src="@drawable/bg_image_placeholder" />
+
+        <!-- 4. Fecha de Publicación -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Fecha"
+                android:src="@drawable/ic_uteq_calendario"
+                app:tint="@color/texto_secundario_uteq" />
+
+            <TextView
+                android:id="@+id/txtFechaNoticia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_secundario_uteq"
+                android:textSize="13sp"
+                tools:text="9 de julio de 2025" />
+        </LinearLayout>
+
+        <!-- 5. Enlace Original de la Noticia -->
+        <LinearLayout
+            android:id="@+id/containerEnlaceNoticia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtEnlaceNoticia"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/verde_institucional"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Leer noticia completa https://www.uteq.edu.ec/noticias/123" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="6dp"
+                android:contentDescription="Abrir enlace"
+                android:src="@drawable/ic_uteq_enlace_externo"
+                app:tint="@color/verde_institucional" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -16,6 +16,7 @@ import com.example.practica1711.models.Alumno
 import com.example.practica1711.models.Materia
 import com.example.practica1711.utils.SupabaseErrorHandler
 import com.facebook.shimmer.ShimmerFrameLayout
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
@@ -38,9 +39,22 @@ class MainActivity : AppCompatActivity() {
         }
 
         listaNiveles = findViewById(R.id.listaNiveles)
-        actvmaterias = findViewById(R.id.actvmaterias)
+        actvmaterias = findViewById(R.id.listaMaterias)
         lvAlumnos = findViewById(R.id.lvAlumnos)
         shimmerFrameLayout = findViewById(R.id.shimmerFrameLayout)
+
+        // Paso 11 / 13.1: Agregar encabezado opcional al ListView antes de cargar adaptador
+        val headerView = layoutInflater.inflate(R.layout.ly_header, null, false)
+        if (lvAlumnos.headerViewsCount == 0) {
+            lvAlumnos.addHeaderView(headerView)
+        }
+
+        // Permitir regresar a Noticias desde el logo en el encabezado
+        findViewById<View>(R.id.imageView)?.setOnClickListener {
+            val intent = android.content.Intent(this, NoticiasActivity::class.java)
+            intent.flags = android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            startActivity(intent)
+        }
 
         configurarDropdownNiveles()
         consultarAlumnos()
@@ -66,34 +80,22 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun consultarMaterias(nivelId: Int) {
+    private fun consultarMaterias(nivel: Int) {
         lifecycleScope.launch {
+            val selector = findViewById<MaterialAutoCompleteTextView>(R.id.listaMaterias)
+            selector.setText("")
+            selector.setSimpleItems(emptyArray<String>())
             try {
-                val materias = SupabaseManager.client
-                    .from("materias")
+                val materias = SupabaseManager.client.from("materias")
                     .select {
-                        filter {
-                            eq("nivel", nivelId)
-                        }
+                        filter { eq("nivel", nivel) }
                         order("nombre", Order.ASCENDING)
                     }
                     .decodeList<Materia>()
-
-                val nombresMaterias = materias.map { it.nombre ?: "" }
-                val adapterMaterias = ArrayAdapter(
-                    this@MainActivity,
-                    android.R.layout.simple_dropdown_item_1line,
-                    nombresMaterias
+                selector.setSimpleItems(
+                    materias.map { it.nombre.orEmpty() }.toTypedArray()
                 )
-                actvmaterias.setAdapter(adapterMaterias)
-
-                actvmaterias.setOnItemClickListener { parentMateria, _, posMateria, _ ->
-                    val materiaSeleccionada = parentMateria.getItemAtPosition(posMateria).toString()
-                    Toast.makeText(this@MainActivity, "Materia: $materiaSeleccionada", Toast.LENGTH_SHORT).show()
-                }
             } catch (e: RestException) {
-                SupabaseErrorHandler.show(this@MainActivity, e)
-            } catch (e: Exception) {
                 SupabaseErrorHandler.show(this@MainActivity, e)
             }
         }
@@ -113,13 +115,21 @@ class MainActivity : AppCompatActivity() {
                     }
                     .decodeList<Alumno>()
 
+                // Cargar alumnos utilizando AlumnoAdapter (adaptador personalizado)
                 val adapter = AlumnoAdapter(this@MainActivity, alumnos)
                 lvAlumnos.adapter = adapter
 
+                // Evento de selección al hacer clic en un alumno
                 lvAlumnos.setOnItemClickListener { parent, _, position, _ ->
                     val item = parent.getItemAtPosition(position)
-                    if (item is Alumno) {
-                        Toast.makeText(this@MainActivity, "Alumno: ${item.nombres}", Toast.LENGTH_SHORT).show()
+                    when (item) {
+                        is Alumno -> {
+                            Toast.makeText(this@MainActivity, "Alumno: ${item.nombres}", Toast.LENGTH_SHORT).show()
+                        }
+                        is Map<*, *> -> {
+                            val nombre = item["nombres"]?.toString() ?: ""
+                            Toast.makeText(this@MainActivity, "Alumno: $nombre", Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
             } catch (e: RestException) {
@@ -134,3 +144,4 @@ class MainActivity : AppCompatActivity() {
         }
     }
 }
+

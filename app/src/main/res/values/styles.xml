@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="UTEQDropdownLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/fondo_desplegables</item>
+        <item name="boxCornerRadiusTopStart">@dimen/dropdown_corner_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/dropdown_corner_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/dropdown_corner_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/dropdown_corner_radius</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeColor">@color/verde_principal</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/texto_secundario</item>
+        <item name="endIconTint">@color/verde_principal</item>
+    </style>
+</resources>

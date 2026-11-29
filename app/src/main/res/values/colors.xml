@@ -2,4 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta institucional UTEQ existente -->
+    <color name="verde_principal">#008C39</color>
+    <color name="verde_oscuro">#005D30</color>
+    <color name="amarillo_institucional">#FFD200</color>
+    <color name="fondo_general">#F9FBF9</color>
+    <color name="fondo_verde_suave">#F0F7F3</color>
+    <color name="fondo_desplegables">#F2F6F4</color>
+    <color name="texto_principal">#17251D</color>
+    <color name="texto_secundario">#647067</color>
+
+    <!-- Nuevos módulos UTEQ -->
+    <color name="verde_institucional">#08733E</color>
+    <color name="verde_oscuro_uteq">#07552E</color>
+    <color name="verde_claro_uteq">#E8F3EC</color>
+    <color name="dorado_acento">#D4A017</color>
+    <color name="fondo_secundario_uteq">#F5F7F6</color>
+    <color name="texto_principal_uteq">#202B24</color>
+    <color name="texto_secundario_uteq">#66736B</color>
+    <color name="youtube_red">#FF0000</color>
 </resources>

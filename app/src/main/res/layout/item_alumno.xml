@@ -1,27 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="12dp">
+    android:paddingStart="2dp"
+    android:paddingTop="5dp"
+    android:paddingEnd="2dp"
+    android:paddingBottom="5dp">
 
-    <TextView
-        android:id="@+id/txtNombre"
+    <LinearLayout
+        android:id="@+id/cardAlumno"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:background="@drawable/bg_item_alumno_green"
+        android:elevation="1dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/student_item_padding">
 
-    <TextView
-        android:id="@+id/txtCorreo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="14sp" />
+        <!-- Fotografía circular -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgFoto"
+            android:layout_width="@dimen/student_photo_size"
+            android:layout_height="@dimen/student_photo_size"
+            android:layout_marginEnd="14dp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/CircularImageView"
+            app:strokeColor="@color/verde_principal"
+            app:strokeWidth="2dp"
+            tools:src="@mipmap/ic_launcher_round" />
 
-    <TextView
-        android:id="@+id/txtTelefono"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="14sp" />
+        <!-- Información del Alumno -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-</LinearLayout>
+            <!-- Nombre completo -->
+            <TextView
+                android:id="@+id/txtNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_principal"
+                android:textSize="@dimen/student_name_size"
+                android:textStyle="bold"
+                tools:text="Juan Carlos Pérez Mendoza" />
+
+            <!-- Correo Institucional -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="@string/cd_icon_mail"
+                    android:src="@drawable/ic_mail"
+                    app:tint="@color/verde_principal" />
+
+                <TextView
+                    android:id="@+id/txtCorreo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/student_info_size"
+                    tools:text="jperezm@uteq.edu.ec" />
+            </LinearLayout>
+
+            <!-- Número Telefónico -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="@string/cd_icon_phone"
+                    android:src="@drawable/ic_phone"
+                    app:tint="@color/verde_principal" />
+
+                <TextView
+                    android:id="@+id/txtTelefono"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/student_info_size"
+                    tools:text="0991234567" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

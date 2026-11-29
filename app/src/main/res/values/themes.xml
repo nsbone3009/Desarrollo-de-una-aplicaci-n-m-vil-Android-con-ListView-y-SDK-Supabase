@@ -1,9 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Practica1711" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/verde_principal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorContainer">@color/fondo_verde_suave</item>
+        <item name="android:statusBarColor">@color/verde_oscuro</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
     <style name="Theme.Practica1711" parent="Base.Theme.Practica1711" />
+
+    <style name="CircularImageView">
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>
