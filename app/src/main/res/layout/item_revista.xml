@@ -26,7 +26,7 @@
             android:layout_height="130dp"
             android:layout_marginEnd="14dp"
             android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/CircularImageView"
+            app:shapeAppearanceOverlay="@style/RoundedCornerImageView"
             tools:src="@drawable/bg_image_placeholder" />
 
         <!-- Lado Derecho: Información de la Revista -->

@@ -41,7 +41,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/CircularImageView"
+                app:shapeAppearanceOverlay="@style/RoundedCornerImageView"
                 tools:src="@drawable/bg_image_placeholder" />
 
             <!-- Superposición de botón Reproducir YouTube -->

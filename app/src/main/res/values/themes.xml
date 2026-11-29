@@ -13,4 +13,8 @@
     <style name="CircularImageView">
         <item name="cornerSize">50%</item>
     </style>
+
+    <style name="RoundedCornerImageView">
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>
